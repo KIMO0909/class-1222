@@ -40,17 +40,10 @@ import {
 import { auth, ensureProfile, errorText, showMsg } from "./common.js";
 import { firebaseConfig } from "./firebase-config.js";
 
-if (firebaseConfig.apiKey.startsWith("  apiKey: "AIzaSyDybl7UI5-H3ydScA6gjF8ZH2GX6Wog41k",
-  authDomain: "class-1222-2b453.firebaseapp.com",
-  projectId: "class-1222-2b453",
-  storageBucket: "class-1222-2b453.firebasestorage.app",
-  messagingSenderId: "1050483196519",
-  appId: "1:1050483196519:web:c3c577f2f8815dca854ac2",
-  measurementId: "G-XP8T8HX34L"")) {
+if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("請貼上")) {
   document.body.insertAdjacentHTML("afterbegin",
     '<div class="config-warning">⚠ 尚未貼上 Firebase 設定：請打開 firebase-config.js，貼上你們專案的 firebaseConfig。</div>');
 }
-
 let isRegisterMode = false;
 let registerName = "";
 
